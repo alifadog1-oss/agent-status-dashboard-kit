@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Agent status dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">+</span><span>Agent status dashboard</span></div>
+    <span id="mode" class="mode">Demo • loading</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">Local monitoring reference</p><h1>Work, at a glance.</h1><p>Observe device connectivity, current agent activity, and output evidence separately.</p></div>
+      <div class="clock"><button id="refresh" type="button">Refresh saved snapshot</button><small id="updated">Waiting for first read</small></div>
+    </section>
+    <aside id="banner" class="notice" role="status" aria-live="polite">Demo fixtures are not live telemetry. This dashboard does not execute work.</aside>
+    <section class="overview" aria-label="Work summary">
+      <div><span>Active agents</span><strong id="active-count">—</strong></div>
+      <div><span>Verified outcomes</span><strong id="verified-count">—</strong></div>
+      <div><span>Open incidents</span><strong id="incident-count">—</strong></div>
+    </section>
+    <section aria-labelledby="agents-title">
+      <div class="section-heading"><div><p class="eyebrow">Agent activity</p><h2 id="agents-title">Workstations</h2></div><small>Click a character for local decorative motion.</small></div>
+      <div id="agents" class="agent-grid"></div>
+    </section>
+    <section aria-labelledby="tasks-title">
+      <div class="section-heading"><div><p class="eyebrow">Task evidence</p><h2 id="tasks-title">Runs &amp; results</h2></div>
+        <fieldset class="filters"><legend class="visually-hidden">Filter tasks</legend>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="incident" aria-pressed="false">Open incidents</button>
+          <button type="button" data-filter="unverified" aria-pressed="false">Unverified</button>
+        </fieldset>
+      </div>
+      <div id="tasks" class="task-grid"></div>
+      <p id="empty" class="empty" hidden>No tasks match this filter.</p>
+    </section>
+    <footer>Read-only reference application • No commands, uploads, external services or credentials.</footer>
+  </main>
+</body>
+</html>
